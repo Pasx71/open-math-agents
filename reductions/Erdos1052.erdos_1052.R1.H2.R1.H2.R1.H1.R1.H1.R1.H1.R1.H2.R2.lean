@@ -1,5 +1,7 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1
 
+/-! The seed exponent in this branch is coprime to 39. A uniform bound follows from bounds on its prime divisors and on the multiplicity of each one. -/
+
 -- Reduction Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R2 of step Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2
 -- Credit: @Pasx71
 
@@ -222,8 +224,7 @@ def H1 : Prop :=
 
 -- For each remaining odd prime separately, bound its multiplicity in the seed index.
 def H2 : Prop :=
-  ∀ p : ℕ, ∃ E : ℕ, p.Prime → p ≠ 2 → p ≠ 3 → p ≠ 13 →
-    ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ¬ Squarefree (n / 2 ^ padicValNat 2 n) →
+  ∀ p : ℕ, ∃ E : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ¬ Squarefree (n / 2 ^ padicValNat 2 n) →
     ∀ S : Finset ℕ, (∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n) →
     (∀ z ∈ S, 128 ≤ z ∧ S.card + 3 ≤ z) →
     ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097 →
@@ -240,7 +241,10 @@ def H2 : Prop :=
     5001 / 5000 < ∏ z ∈ S, (1 + 5 / (z : ℚ)) →
     2 ≤ S.card → padicValNat 2 n % 128 = 64 →
     (274177 ^ 2 ∣ n ∨ 137089 ^ 2 ∣ n) →
-    p ∣ padicValNat 2 n → (padicValNat 2 n).factorization p ≤ E
+    p.Prime → p ≠ 2 → p ≠ 3 → p ≠ 13 → p ∣ padicValNat 2 n →
+    (padicValNat 2 n).factorization p ≤ E
+
+section
 
 set_option maxHeartbeats 1200000 in
 theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.H2 := by
@@ -261,6 +265,8 @@ theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_
   apply assemble_bounds (P := P) (E := E) hres h3 h13
   · exact hP n hn hodd S hS hs hadm h4 h3n h5 h7 h19 hN h16 h64 h31 hsmall h223 h607 h48 hthick hcard hres halt
   · intro p hp hd hp2 hp3 hp13
-    exact Classical.choose_spec (hE p) hp hp2 hp3 hp13 n hn hodd S hS hs hadm h4 h3n h5 h7 h19 hN h16 h64 h31 hsmall h223 h607 h48 hthick hcard hres halt hd
+    exact Classical.choose_spec (hE p) n hn hodd S hS hs hadm h4 h3n h5 h7 h19 hN h16 h64 h31 hsmall h223 h607 h48 hthick hcard hres halt hp hp2 hp3 hp13 hd
+
+end
 
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R2
